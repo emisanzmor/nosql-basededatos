@@ -1,0 +1,34 @@
+<div class="field">
+  <label>Título *</label>
+  <input type="text" name="title" required value="<%= typeof movie !== 'undefined' ? movie.title : '' %>" />
+</div>
+<div class="field">
+  <label>Año</label>
+  <input type="number" name="year" value="<%= typeof movie !== 'undefined' && movie.year ? movie.year : '' %>" />
+</div>
+<div class="field">
+  <label>Duración (ej. "2h 15min")</label>
+  <input type="text" name="runtime" value="<%= typeof movie !== 'undefined' && movie.runtime ? movie.runtime : '' %>" />
+</div>
+<div class="field">
+  <label>Precio</label>
+  <input type="number" step="0.01" name="list_price" value="<%= typeof movie !== 'undefined' && movie.list_price ? movie.list_price : '' %>" />
+</div>
+<div class="field">
+  <label>Géneros (selecciona uno o más, mantén Cmd/Ctrl)</label>
+  <select name="genres" multiple size="6">
+    <% genres.forEach(g => {
+       const selected = (typeof movie !== 'undefined' && movie.genres || []).some(mg => String(mg._id) === String(g._id));
+    %>
+      <option value="<%= g._id %>" <%= selected ? 'selected' : '' %>><%= g.name %></option>
+    <% }) %>
+  </select>
+</div>
+<div class="field">
+  <label>Reparto (separa con comas)</label>
+  <input type="text" name="cast" value="<%= typeof movie !== 'undefined' && movie.cast ? movie.cast.join(', ') : '' %>" />
+</div>
+<div class="field">
+  <label>Sinopsis</label>
+  <textarea name="summary" rows="4"><%= typeof movie !== 'undefined' ? (movie.summary || '') : '' %></textarea>
+</div>

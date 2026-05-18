@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Géneros' }) %>
+<header class="page-head">
+  <h1>Géneros (<%= genres.length %>)</h1>
+  <a href="/genres/new" class="btn primary">+ Nuevo género</a>
+</header>
+<table>
+  <thead><tr><th>Nombre</th><th># Películas</th><th></th></tr></thead>
+  <tbody>
+    <% genres.forEach(g => { %>
+      <tr>
+        <td><%= g.name %></td>
+        <td><%= g.movie_count %></td>
+        <td>
+          <a href="/genres/<%= g._id %>/edit">Editar</a>
+          <form method="POST" action="/genres/<%= g._id %>?_method=DELETE" onsubmit="return confirm('¿Borrar género <%= g.name %>?')" style="display:inline">
+            <button type="submit" class="link danger">Borrar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

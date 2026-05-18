@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: 'Películas' }) %>
+<header class="page-head">
+  <h1>Películas (<%= movies.length %>)</h1>
+  <a href="/movies/new" class="btn primary">+ Nueva película</a>
+</header>
+
+<form method="GET" action="/movies" class="filters">
+  <input type="text" name="q" placeholder="Buscar por título…" value="<%= q %>" />
+  <select name="genre">
+    <option value="">Todos los géneros</option>
+    <% genres.forEach(g => { %>
+      <option value="<%= g.name %>" <%= genre === g.name ? 'selected' : '' %>><%= g.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Filtrar</button>
+  <a href="/movies">Limpiar</a>
+</form>
+
+<% if (movies.length === 0) { %>
+  <p>No hay películas. <a href="/movies/new">Agrega la primera</a>.</p>
+<% } %>
+
+<ul class="cards">
+  <% movies.forEach(m => { %>
+    <li class="card">
+      <h3><a href="/movies/<%= m._id %>"><%= m.title %></a> <small>(<%= m.year || 's/a' %>)</small></h3>
+      <p class="genres">
+        <% (m.genres || []).forEach(g => { %><span class="tag"><%= g.name %></span><% }) %>
+      </p>
+      <p class="summary"><%= (m.summary || '').slice(0, 140) %><%= (m.summary || '').length > 140 ? '…' : '' %></p>
+      <div class="actions">
+        <a href="/movies/<%= m._id %>/edit">Editar</a>
+        <form method="POST" action="/movies/<%= m._id %>?_method=DELETE" onsubmit="return confirm('¿Borrar <%= m.title %>?')" style="display:inline">
+          <button type="submit" class="link danger">Borrar</button>
+        </form>
+      </div>
+    </li>
+  <% }) %>
+</ul>
+<%- include('../partials/footer') %>

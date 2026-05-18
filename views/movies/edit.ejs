@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title: 'Editar película' }) %>
+<h1>Editar: <%= movie.title %></h1>
+<form method="POST" action="/movies/<%= movie._id %>?_method=PUT">
+  <%- include('_form', { movie, genres }) %>
+  <div class="actions">
+    <button type="submit" class="btn primary">Guardar</button>
+    <a href="/movies/<%= movie._id %>">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

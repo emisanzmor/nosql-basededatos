@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: movie.title }) %>
+<a href="/movies">← Volver</a>
+<h1><%= movie.title %> <small>(<%= movie.year || 's/a' %>)</small></h1>
+<p>
+  <% (movie.genres || []).forEach(g => { %><span class="tag"><%= g.name %></span><% }) %>
+</p>
+<% if (movie.runtime) { %><p><strong>Duración:</strong> <%= movie.runtime %></p><% } %>
+<% if (movie.list_price) { %><p><strong>Precio:</strong> $<%= movie.list_price %></p><% } %>
+<% if (movie.cast && movie.cast.length) { %>
+  <p><strong>Reparto:</strong> <%= movie.cast.join(', ') %></p>
+<% } %>
+<% if (movie.summary) { %>
+  <p><strong>Sinopsis:</strong></p>
+  <p><%= movie.summary %></p>
+<% } %>
+<div class="actions">
+  <a href="/movies/<%= movie._id %>/edit" class="btn">Editar</a>
+  <form method="POST" action="/movies/<%= movie._id %>?_method=DELETE" onsubmit="return confirm('¿Borrar?')" style="display:inline">
+    <button type="submit" class="btn danger">Borrar</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

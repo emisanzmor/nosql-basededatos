@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: 'Editar género' }) %>
+<h1>Editar género</h1>
+<form method="POST" action="/genres/<%= genre._id %>?_method=PUT">
+  <div class="field">
+    <label>Nombre *</label>
+    <input type="text" name="name" required value="<%= genre.name %>" />
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn primary">Guardar</button>
+    <a href="/genres">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
