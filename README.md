@@ -53,7 +53,7 @@ Ver [MODEL.md](MODEL.md). 4 colecciones: `movies`, `genres`, `actors`, `users`.
 
 ## Deploy
 
-URL pública: _(pendiente de Vercel)_
+URL pública: **https://nosql-basededatos.vercel.app/movies**
 
 ## Reflexión
 
